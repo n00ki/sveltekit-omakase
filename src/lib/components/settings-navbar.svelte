@@ -23,7 +23,7 @@
 
 <nav class={cn('flex space-x-2 lg:flex-col lg:space-y-1 lg:space-x-0', className)}>
   {#each items as item (item.title)}
-    {@const isActive = page.url.pathname === item.href}
+    {const isActive = $derived(page.url.pathname === item.href)}
 
     <Button
       href={item.href}

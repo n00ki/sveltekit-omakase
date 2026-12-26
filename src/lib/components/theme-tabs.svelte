@@ -53,8 +53,6 @@
   aria-label="Theme"
 >
   {#each modes as mode (mode.value)}
-    {@const Icon = mode.icon}
-
     <ToggleGroup.Item
       value={mode.value}
       aria-label={`${mode.label} theme`}
@@ -64,7 +62,7 @@
         'data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm'
       )}
     >
-      <Icon size="16" />
+      <mode.icon size="16" />
       <span class="ml-1.5 text-sm">{mode.label}</span>
     </ToggleGroup.Item>
   {/each}

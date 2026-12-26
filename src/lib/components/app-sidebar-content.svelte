@@ -30,15 +30,14 @@
   <Sidebar.GroupLabel>Platform</Sidebar.GroupLabel>
   <Sidebar.Menu>
     {#each items as item (item.title)}
-      {@const href = resolve(item.url)}
+      {const href = $derived(resolve(item.url))}
 
       <Sidebar.MenuItem>
         <Sidebar.MenuButton isActive={isActive(href)} tooltipContent={item.title}>
           {#snippet child({ props })}
             <a {href} {...props}>
               {#if item.icon}
-                {@const Icon = item.icon}
-                <Icon class="size-4 shrink-0" />
+                <item.icon class="size-4 shrink-0" />
               {/if}
               <span>{item.title}</span>
             </a>
